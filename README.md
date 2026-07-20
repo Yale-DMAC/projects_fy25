@@ -34,3 +34,4 @@ These are projects and tasks worked on by the SCMS unit during the Fiscal Year J
 | [Papyrus Report](/papyrus_report) | Kylene Hutchinson | ArchivesSpace | Returns a report for researchers on the Papyrus Collection. |
 | [Access Restrictions Report](/access_restrictions_report) | Kylene Hutchinson | ArchivesSpace and Voyager | Returns a report on access restrictions in both Voyager and ArchivesSpace |
 | [Roadmap Multiple Languages](/roadmap_mul_language) | Kylene Hutchinson | ArchivesSpace | Adds additional languages to archival objects in ArchivesSpace |
+| [Voyager MSSA Blank Holdings Report](/voyager-mssa-blank-holdings-report) | Will Nyarko | Voyager | Retrieves and analyzes holding records with blank call numbers for MSSA dissertations |
