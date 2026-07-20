@@ -26,9 +26,9 @@ A SQL query was developed to join `MFHD_MASTER`, `BIB_MFHD`, and `BIB_TEXT` tabl
 
 # Process
 - **Data Extraction:** A SQL query (located in `scripts/sql-processing/get_blank_call_num_mssa_holdings.sql`) was run against the Voyager database (`YALEDB` schema) to select the target records.
-- **Data Export:** The results were exported to a CSV file (`data/mssa_diss_blank_mfhd__*.csv`) for offline analysis.
+- **Data Export:** The results were exported to a CSV file (`data/mssa-diss-blank-mfhd-*.csv`) for offline analysis.
 - **Data Analysis:** Python scripts (located in `scripts/python-postprocessing/`) were developed to analyze the exported data. While manual analysis in tools like Excel is possible, Python was chosen for its efficiency in handling the dataset size and generating detailed logs (`logs/`) and summary data files (`data/`).
-- **Reporting:** A summary report (`report_mssa_dissertation_blank_holdings.md`) was created to document the findings.
+- **Reporting:** A summary report (`report-mssa-dissertation-blank-holdings.md`) was created to document the findings.
 - **Organization:** Project files were organized into dedicated directories: `data/` for data files, `logs/` for script logs, and `scripts/` (containing `python-postprocessing/` and `sql-processing/`) for analysis code.
 
 # Notes
@@ -44,7 +44,7 @@ A SQL query was developed to join `MFHD_MASTER`, `BIB_MFHD`, and `BIB_TEXT` tabl
 ## Data Details
 - The analysis focuses on **11,564** holding records from `MFHD_MASTER` where `LOCATION_ID` = 248 and `DISPLAY_CALL_NO` is NULL or blank.
 - Associated data includes `MFHD_ID`, `BIB_ID`, `TITLE`, `AUTHOR`, `BEGIN_PUB_DATE`, `END_PUB_DATE`, `PUBLISHER`, `PUB_PLACE`.
-- See `report_mssa_dissertation_blank_holdings.md` for detailed findings on data characteristics (duplicates, date ranges, common publishers/places).
+- See `report-mssa-dissertation-blank-holdings.md` for detailed findings on data characteristics (duplicates, date ranges, common publishers/places).
 
 ## Communication
 - Initial request via ServiceNow ticket.
@@ -52,12 +52,12 @@ A SQL query was developed to join `MFHD_MASTER`, `BIB_MFHD`, and `BIB_TEXT` tabl
 ## Results
 - Successfully quantified the target holding records.
 - Generated detailed logs (`logs/`) and summary data files (`data/`) analyzing key metadata fields.
-- Produced a comprehensive report (`report_mssa_dissertation_blank_holdings.md`) summarizing the findings.
+- Produced a comprehensive report (`report-mssa-dissertation-blank-holdings.md`) summarizing the findings.
 - Established a repeatable process for analyzing this dataset.
 
 # Resources and References
 
-- [`report_mssa_dissertation_blank_holdings.md`](report_mssa_dissertation_blank_holdings.md): Summary report of the analysis results.
+- [`report-mssa-dissertation-blank-holdings.md`](report-mssa-dissertation-blank-holdings.md): Summary report of the analysis results.
 - [ServiceNow Ticket Screenshot](Screenshot%202025-02-21%20111455.png): Illustrates the missing call number data in Voyager.
 - [MFHD Record Creation Guidelines (Yale)](https://web.library.yale.edu/cataloging/manuscript/mfhd-record)
 - [MARC Format for Holdings Data (MFHD) - Beinecke Manual](https://msu-cataloging-manual.beinecke.library.yale.edu/marc-format-holdings-record-mfhd)
