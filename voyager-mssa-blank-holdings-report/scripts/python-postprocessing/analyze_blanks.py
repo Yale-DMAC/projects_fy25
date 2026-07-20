@@ -1,7 +1,7 @@
 import pandas as pd
 import numpy as np
 
-csv_file_path = '../../data/mssa_diss_blank_mfhd__202504241239.csv'
+csv_file_path = '../../data/spreadsheets/2025-04-24-mssa-diss-blank-mfhd.csv'
 id_column = 'MFHD_ID'
 
 try:

@@ -5,9 +5,9 @@ from collections import Counter
 
 # --- Config ---
 script_dir = os.path.dirname(__file__)
-csv_file_path = os.path.join(script_dir, '..', '..', 'data', 'mssa_diss_blank_mfhd__202504241239.csv')
+csv_file_path = os.path.join(script_dir, '..', '..', 'data', 'spreadsheets', '2025-04-24-mssa-diss-blank-mfhd.csv')
 columns_to_analyze = ['PUBLISHER', 'PUB_PLACE']
-log_file_path = os.path.join(script_dir, '..', '..', 'logs', 'publisher_place_analysis.log')
+log_file_path = os.path.join(script_dir, '..', '..', 'logs', 'publisher-place-analysis.log')
 # --- End Config ---
 
 # --- Logging Setup ---

@@ -6,10 +6,10 @@ from collections import defaultdict
 
 # --- Config ---
 script_dir = os.path.dirname(__file__)
-csv_file_path = os.path.join(script_dir, '..', '..', 'data', 'mssa_diss_blank_mfhd__202504241239.csv')
+csv_file_path = os.path.join(script_dir, '..', '..', 'data', 'spreadsheets', '2025-04-24-mssa-diss-blank-mfhd.csv')
 column_name = 'BEGIN_PUB_DATE'
 valid_year_range = (1500, 2025)
-log_file_path = os.path.join(script_dir, '..', '..', 'logs', 'pub_date_analysis.log')
+log_file_path = os.path.join(script_dir, '..', '..', 'logs', 'pub-date-analysis.log')
 # --- End Config ---
 
 # --- Logging Setup ---

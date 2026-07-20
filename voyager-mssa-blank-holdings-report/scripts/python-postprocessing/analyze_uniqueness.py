@@ -4,10 +4,10 @@ import os
 
 # --- Config ---
 script_dir = os.path.dirname(__file__)
-csv_file_path = os.path.join(script_dir, '..', '..', 'data', 'mssa_diss_blank_mfhd__202504241239.csv')
+csv_file_path = os.path.join(script_dir, '..', '..', 'data', 'spreadsheets', '2025-04-24-mssa-diss-blank-mfhd.csv')
 columns_to_check = ['MFHD_ID', 'BIB_ID', 'TITLE', 'AUTHOR']
-output_csv_path = os.path.join(script_dir, '..', '..', 'data', 'duplicate_records_analysis.csv')
-log_file_path = os.path.join(script_dir, '..', '..', 'logs', 'uniqueness_analysis.log')
+output_csv_path = os.path.join(script_dir, '..', '..', 'data', 'spreadsheets', 'duplicate-records-analysis.csv')
+log_file_path = os.path.join(script_dir, '..', '..', 'logs', 'uniqueness-analysis.log')
 # --- End Config ---
 
 # --- Logging Setup ---

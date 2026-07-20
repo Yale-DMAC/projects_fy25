@@ -4,10 +4,10 @@ import logging
 
 # --- Config ---
 script_dir = os.path.dirname(__file__)
-csv_file_path = os.path.join(script_dir, '..', '..', 'data', 'mssa_diss_blank_mfhd__202504241239.csv')
+csv_file_path = os.path.join(script_dir, '..', '..', 'data', 'spreadsheets', '2025-04-24-mssa-diss-blank-mfhd.csv')
 columns_to_summarize = ['BIB_ID', 'TITLE', 'AUTHOR']
-output_csv_path = os.path.join(script_dir, '..', '..', 'data', 'duplicate_summary_by_value.csv')
-log_file_path = os.path.join(script_dir, '..', '..', 'logs', 'summarize_duplicates.log')
+output_csv_path = os.path.join(script_dir, '..', '..', 'data', 'spreadsheets', 'duplicate-summary-by-value.csv')
+log_file_path = os.path.join(script_dir, '..', '..', 'logs', 'summarize-duplicates.log')
 # --- End Config ---
 
 # --- Logging Setup ---
