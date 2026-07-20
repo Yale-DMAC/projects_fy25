@@ -36,8 +36,9 @@ A SQL query was developed to join `MFHD_MASTER`, `BIB_MFHD`, and `BIB_TEXT` tabl
 
 | Date | Highlight | Notes |
 | ---- | --------- | ----- |
-| 2025-04-23 | Initial Query & Scripting | Developed SQL, exported data, started Python analysis. |
+| 2026-07-20 | Workspace Reorganization | Restructured directories, adopted kebab-case filenames, and updated scripts. |
 | 2025-04-25 | Refinement & Organization | Completed scripts, generated report, organized directories. Preparing documentation to highlight approaches used. Stay tuned! |
+| 2025-04-23 | Initial Query & Scripting | Developed SQL, exported data, started Python analysis. |
 
 # Review
 
