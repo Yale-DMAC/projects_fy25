@@ -7,7 +7,7 @@ Last updated on 2025-04-25 by Will Nyarko.
 
 # Overview
 ## Problem Statement
-Voyager holding records for MSSA Dissertations (`LOCATION_CODE` = `lsfmssr`) exist without associated call number information (e.g., missing `$h` or `$i` in MARC field 852). This results in retrieval issues for these materials in Aeon. The ServiceNow ticket included a screenshot ([Screenshot%202025-02-21%20111455.png](Screenshot%202025-02-21%20111455.png)) illustrating this exact scenario: an 852 field containing only a `$b` subfield for the location.
+Voyager holding records for MSSA Dissertations (`LOCATION_CODE` = `lsfmssr`) exist without associated call number information (e.g., missing `$h` or `$i` in MARC field 852). This results in retrieval issues for these materials in Aeon. The ServiceNow ticket included a screenshot ([Screenshot](data/servicenow/2025-02-21-ritm-0394736-screenshot.png)) illustrating this exact scenario: an 852 field containing only a `$b` subfield for the location.
 
 ## Goals
 ### Primary Goal
@@ -26,7 +26,7 @@ A SQL query was developed to join `MFHD_MASTER`, `BIB_MFHD`, and `BIB_TEXT` tabl
 
 # Process
 - **Data Extraction:** A SQL query (located in `scripts/sql-processing/get_blank_call_num_mssa_holdings.sql`) was run against the Voyager database (`YALEDB` schema) to select the target records.
-- **Data Export:** The results were exported to a CSV file (`data/mssa-diss-blank-mfhd-*.csv`) for offline analysis.
+- **Data Export:** The results were exported to a CSV file (`data/spreadsheets/*-mssa-diss-blank-mfhd.csv`) for offline analysis.
 - **Data Analysis:** Python scripts (located in `scripts/python-postprocessing/`) were developed to analyze the exported data. While manual analysis in tools like Excel is possible, Python was chosen for its efficiency in handling the dataset size and generating detailed logs (`logs/`) and summary data files (`data/`).
 - **Reporting:** A summary report (`report-mssa-dissertation-blank-holdings.md`) was created to document the findings.
 - **Organization:** Project files were organized into dedicated directories: `data/` for data files, `logs/` for script logs, and `scripts/` (containing `python-postprocessing/` and `sql-processing/`) for analysis code.
@@ -58,7 +58,7 @@ A SQL query was developed to join `MFHD_MASTER`, `BIB_MFHD`, and `BIB_TEXT` tabl
 # Resources and References
 
 - [`report-mssa-dissertation-blank-holdings.md`](report-mssa-dissertation-blank-holdings.md): Summary report of the analysis results.
-- [ServiceNow Ticket Screenshot](Screenshot%202025-02-21%20111455.png): Illustrates the missing call number data in Voyager.
+- [ServiceNow Ticket Screenshot](data/servicenow/2025-02-21-ritm-0394736-screenshot.png): Illustrates the missing call number data in Voyager.
 - [MFHD Record Creation Guidelines (Yale)](https://web.library.yale.edu/cataloging/manuscript/mfhd-record)
 - [MARC Format for Holdings Data (MFHD) - Beinecke Manual](https://msu-cataloging-manual.beinecke.library.yale.edu/marc-format-holdings-record-mfhd)
 - [YUL Policy for E-Variant Record Links](https://web.library.yale.edu/cataloging/yul-policy-e-variant-record-links-marc-third-party-e-variant)

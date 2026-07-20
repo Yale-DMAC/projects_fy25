@@ -9,11 +9,11 @@
   },
   {
     "old": "data/duplicate_summary_by_value.csv",
-    "new": "data/duplicate-summary-by-value.csv"
+    "new": "data/spreadsheets/duplicate-summary-by-value.csv"
   },
   {
     "old": "data/mssa_diss_blank_mfhd__202504241239.csv",
-    "new": "data/mssa-diss-blank-mfhd-202504241239.csv"
+    "new": "data/spreadsheets/2025-04-24-mssa-diss-blank-mfhd.csv"
   },
   {
     "old": "logs/pub_date_analysis.log",
