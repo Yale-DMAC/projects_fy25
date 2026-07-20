@@ -1,0 +1,38 @@
+[
+  {
+    "old": "vygr_mssa_blank_holding_report",
+    "new": "voyager-mssa-blank-holdings-report"
+  },
+  {
+    "old": "report_mssa_dissertation_blank_holdings.md",
+    "new": "reports/report-mssa-dissertation-blank-holdings.md"
+  },
+  {
+    "old": "data/duplicate_summary_by_value.csv",
+    "new": "data/duplicate-summary-by-value.csv"
+  },
+  {
+    "old": "data/mssa_diss_blank_mfhd__202504241239.csv",
+    "new": "data/mssa-diss-blank-mfhd-202504241239.csv"
+  },
+  {
+    "old": "logs/pub_date_analysis.log",
+    "new": "logs/pub-date-analysis.log"
+  },
+  {
+    "old": "logs/publisher_place_analysis.log",
+    "new": "logs/publisher-place-analysis.log"
+  },
+  {
+    "old": "logs/summarize_duplicates.log",
+    "new": "logs/summarize-duplicates.log"
+  },
+  {
+    "old": "logs/uniqueness_analysis.log",
+    "new": "logs/uniqueness-analysis.log"
+  },
+  {
+    "old": "Screenshot 2025-02-21 111455.png",
+    "new": "data/servicenow/2025-02-21-ritm-0394736-screenshot.png"
+  }
+]
