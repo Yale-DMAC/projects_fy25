@@ -1,92 +1,58 @@
+"""Create a compact value-to-MFHD duplicate summary."""
+
+import argparse
+import json
+from pathlib import Path
+
 import pandas as pd
-import os
-import logging
 
-# --- Config ---
-script_dir = os.path.dirname(__file__)
-csv_file_path = os.path.join(script_dir, '..', '..', 'data', 'spreadsheets', '2025-04-24-mssa-diss-blank-mfhd.csv')
-columns_to_summarize = ['BIB_ID', 'TITLE', 'AUTHOR']
-output_csv_path = os.path.join(script_dir, '..', '..', 'data', 'spreadsheets', 'duplicate-summary-by-value.csv')
-log_file_path = os.path.join(script_dir, '..', '..', 'logs', 'summarize-duplicates.log')
-# --- End Config ---
+from analysis_common import blank_mask, clean_series, read_dataset, write_json
 
-# --- Logging Setup ---
-log_full_path = log_file_path
 
-if os.path.exists(log_full_path):
-    os.remove(log_full_path)
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("dataset", help="Path to the Voyager CSV export")
+    parser.add_argument("--columns", nargs="+", default=["BIB_ID", "TITLE", "AUTHOR"])
+    parser.add_argument("--id-column", default="MFHD_ID")
+    parser.add_argument("--output", help="Optional JSON summary path")
+    parser.add_argument("--output-csv", help="Optional grouped duplicate CSV")
+    args = parser.parse_args()
 
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s - %(levelname)s - %(message)s',
-    handlers=[
-        logging.FileHandler(log_full_path),
-        logging.StreamHandler()
-    ]
-)
-# --- End Logging Setup ---
+    required = list(dict.fromkeys([args.id_column, *args.columns]))
+    frame = read_dataset(args.dataset, required)
+    summary_rows = []
+    counts_by_column = {}
 
-try:
-    logging.info(f"Reading input CSV: {csv_file_path}")
-    df = pd.read_csv(csv_file_path, usecols=['MFHD_ID'] + columns_to_summarize, dtype=str)
-    logging.info(f"Read {len(df)} records.")
+    for column in args.columns:
+        values = clean_series(frame[column])
+        nonblank = values[~blank_mask(frame[column])]
+        counts = nonblank.value_counts()
+        duplicate_values = counts[counts > 1].index
+        counts_by_column[column] = len(duplicate_values)
+        for value in sorted(duplicate_values):
+            mask = values.eq(value)
+            identifiers = frame.loc[mask, args.id_column].astype(str).drop_duplicates().tolist()
+            summary_rows.append(
+                {
+                    "column_analyzed": column,
+                    "duplicate_value": value,
+                    "occurrence_count": int(mask.sum()),
+                    "associated_mfhd_ids": ", ".join(identifiers),
+                }
+            )
 
-    summary_data = []
+    if args.output_csv:
+        path = Path(args.output_csv)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        pd.DataFrame(summary_rows).to_csv(path, index=False)
 
-    for col in columns_to_summarize:
-        logging.info(f"\n--- Summarizing Duplicates for Column: '{col}' ---")
+    result = {
+        "total_records": len(frame),
+        "duplicate_value_counts": counts_by_column,
+        "summary_row_count": len(summary_rows),
+    }
+    write_json(json.dumps(result, indent=2, ensure_ascii=False), args.output)
 
-        if col not in df.columns:
-            logging.warning(f"Column '{col}' not found, skipping.")
-            continue
 
-        series = df[col].astype(str).str.strip()
-        non_blank_series = series[series != '']
-
-        if non_blank_series.empty:
-            logging.info("No non-blank values to analyze for duplicates.")
-            continue
-
-        value_counts = non_blank_series.value_counts()
-        duplicate_values = value_counts[value_counts > 1].index
-
-        num_duplicate_values = len(duplicate_values)
-        logging.info(f"Found {num_duplicate_values} unique non-blank values appearing more than once.")
-
-        if num_duplicate_values > 0:
-            df_filtered = df[df[col].isin(duplicate_values)].copy()
-            df_filtered['value_group'] = df_filtered[col].astype(str).str.strip()
-
-            grouped = df_filtered.groupby('value_group')['MFHD_ID'].agg(['count', lambda x: ', '.join(x.astype(str).unique())])
-            grouped.rename(columns={'count': 'OccurrenceCount', '<lambda_0>': 'AssociatedMFHD_IDs'}, inplace=True)
-
-            for value, row in grouped.iterrows():
-                summary_data.append({
-                    'ColumnAnalyzed': col,
-                    'DuplicateValue': value,
-                    'OccurrenceCount': row['OccurrenceCount'],
-                    'AssociatedMFHD_IDs': row['AssociatedMFHD_IDs']
-                })
-
-        else:
-            logging.info("No duplicate non-blank values found in this column.")
-
-        logging.info(f"--- Finished Summarizing for '{col}' ---")
-
-    # --- Write Summary CSV ---
-    if summary_data:
-        summary_df = pd.DataFrame(summary_data)
-        output_dir = os.path.dirname(output_csv_path)
-        os.makedirs(output_dir, exist_ok=True)
-        summary_df.to_csv(output_csv_path, index=False)
-        logging.info(f"Duplicate summary saved to: {output_csv_path}")
-    else:
-        logging.info("No duplicate values found across analyzed columns to generate summary CSV.")
-    # --- End Write Summary CSV ---
-
-except FileNotFoundError:
-    logging.error(f"Error: Input CSV file not found at {csv_file_path}")
-except Exception as e:
-    logging.exception(f"An unexpected error occurred: {e}")
-
-logging.info("--- Duplicate Summary Analysis Complete ---")
+if __name__ == "__main__":
+    main()

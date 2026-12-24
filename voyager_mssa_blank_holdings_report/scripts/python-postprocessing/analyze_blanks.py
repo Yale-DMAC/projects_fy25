@@ -1,44 +1,33 @@
-import pandas as pd
-import numpy as np
+"""Report blank cells in the retained Voyager holdings export."""
 
-csv_file_path = '../../data/spreadsheets/2025-04-24-mssa-diss-blank-mfhd.csv'
-id_column = 'MFHD_ID'
+import argparse
+import json
 
-try:
-    df = pd.read_csv(csv_file_path, keep_default_na=False, dtype=str) # Read all as string initially, careful about NAs
-
-    print(f"Analyzing blanks in: {csv_file_path}\n")
-    total_records = len(df)
-    print(f"Total records found: {total_records}\n")
+from analysis_common import blank_mask, read_dataset, write_json
 
 
-    # Check for blanks in each column
-    for col in df.columns:
-        # Define blanks as empty strings '', None/NaN (though keep_default_na=False helps), or strings with only whitespace
-        # .astype(str) so that we can apply .str methods
-        blanks = df[col].astype(str).str.strip() == ''
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("dataset", help="Path to the Voyager CSV export")
+    parser.add_argument("--id-column", default="MFHD_ID")
+    parser.add_argument("--output", help="Optional JSON output path")
+    args = parser.parse_args()
 
-        blank_count = blanks.sum()
+    frame = read_dataset(args.dataset, [args.id_column])
+    total = len(frame)
+    columns = {}
+    for column in frame.columns:
+        mask = blank_mask(frame[column])
+        identifiers = frame.loc[mask, args.id_column].tolist()
+        columns[column] = {
+            "blank_count": int(mask.sum()),
+            "blank_percentage": round((int(mask.sum()) / total * 100), 4) if total else 0,
+            "example_ids": identifiers[:20],
+        }
 
-        if blank_count > 0:
-            print(f"--- Column: '{col}' ---")
-            print(f"Found {blank_count} blank value(s) ({blank_count/total_records:.2%}).")
-            
-            blank_ids = df.loc[blanks, id_column].tolist()
-            
-            # Print IDs (limit if too many for readability)
-            if len(blank_ids) > 20:
-                 print(f"IDs with blanks: {blank_ids[:10]} ... (showing first 10)")
-            elif len(blank_ids) > 0 :
-                 print(f"IDs with blanks: {blank_ids}")
-            else:
-                 print("No blanks found.") # Should not happen given blank_count > 0 check, but this is safe.
-            print("-" * (len(col) + 14)) # Separator line matches title length
-            print("\n")
-        else:
-            pass # Keep output cleaner by default; only show cols WITH blanks
+    result = {"total_records": total, "columns": columns}
+    write_json(json.dumps(result, indent=2, ensure_ascii=False), args.output)
 
-except FileNotFoundError:
-    print(f"Error: CSV file not found at {csv_file_path}")
-except Exception as e:
-    print(f"An error occurred: {e}")
+
+if __name__ == "__main__":
+    main()

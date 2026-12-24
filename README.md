@@ -1,5 +1,5 @@
 # SCMS FY25 Project Repo
-Last updated 01/07/2025 by Kylene Hutchinson
+Last updated on 12/23/2026 by Will Nyarko.
 
 ## Overview
 These are projects and tasks worked on by the SCMS unit during the Fiscal Year July 2024 - June 2025.  
@@ -35,6 +35,6 @@ These are projects and tasks worked on by the SCMS unit during the Fiscal Year J
 | [Top container rooms report](/top_container_rooms_report) | Kylene Hutchinson | ArchivesSpace | Adds a custom report to the yale-archivesspace-reports plugin for reports on top containers by room and building location. |
 | [Trailing Zeros](/trailing_zeros) | Kylene Hutchinson | ArchivesSpace | Removes the unnecessary .0 at the end of extent numbers. |
 | [URL Checker](/url_checker) | Kylene Hutchinson | ArchivesSpace | Checks the notes for URLs then checks the URLs for broken links. |
-| [Voyager MSSA Blank Holdings Report](/voyager-mssa-blank-holdings-report) | Will Nyarko | Voyager | Retrieves and analyzes holding records with blank call numbers for MSSA dissertations |
+| [Voyager MSSA Blank Holdings Report](voyager_mssa_blank_holdings_report/) | Will Nyarko | Voyager | Counts 11,566 holdings at `lsfmssr` with blank display call numbers for an Aeon retrieval investigation. Includes Voyager SQL and Python checks. |
 | [YCBA Repository Merge](/ycba_repo_merge) | Kylene Hutchinson | ArchivesSpace | Transfers the records and merges the two repositories belonging to the YCBA in ArchivesSpace |
 | [YCBA Title Update](/ycba_title_update) | Tyler Wade | ArchivesSpace | Removes emph html tags from titles in specific archival objects in ArchivesSpace |
