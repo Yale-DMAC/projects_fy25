@@ -1,10 +1,8 @@
 # Date Validation Calendar Logic
 
-Last updated on December 17, 2026 by Will Nyarko.
+Last updated on 12/23/2026 by Will Nyarko.
 
-| Request opened | Resolved | SCMS contributor | Requester |
-| --- | --- | --- | --- |
-| May 30, 2025 | June 26, 2025 | Will Nyarko | Monika Lehmann |
+**Requester** · Monika Lehmann
 
 ## Why the import failed
 
@@ -29,7 +27,7 @@ I corrected the workbook so the changes would carry through each subsequent expo
 
 The [before](data/date-validation-before.xlsx) and [after](data/date-validation-after.xlsx) workbooks preserve the original Excel row numbers and date fields for these four cases. They use generic titles and omit the rest of the collection. Each workbook opens with an overview. The validator reads `ContainerList` by default.
 
-The [script](date_validator.py) here is a December 2026 revision of the one I used in 2025. It adds stricter checks for incomplete dates and fractional values, distinguishes failed checks from clean results, and keeps the two examples’ reports separate. The [saved reports](validation_output/) and [tests](tests/test_date_validator.py) cover this revised version.
+The [example validator](date_validator.py) extends the original script with stricter checks for incomplete dates and fractional values. It distinguishes failed checks from clean results and keeps the two examples’ reports separate. The [saved reports](validation_output/) and [tests](tests/test_date_validator.py) cover the example validator.
 
 From this directory, create a virtual environment and install the [dependency](requirements.txt). Tested with Python 3.12.16 and openpyxl 3.1.5.
 
