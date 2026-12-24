@@ -1,10 +1,10 @@
 # Reconciling the medieval collections counts
 
-The June 2025 summary counted 22,481 rows. Concatenating all 24 cleaned family files gives 25,213. Both populations contain exactly the same 22,163 bibliographic identifiers.
+The delivery summary counted 22,481 rows. Concatenating all 24 cleaned family files gives 25,213. Both populations contain exactly the same 22,163 bibliographic identifiers.
 
 ## Reconstructing the selection
 
-In December 2026 I used the family assigned to each file and compared its name with the beginning of each display call number, ignoring case. I treated the family name `Hartford_Seminary` as two words and used the full Osborn family. I kept each BIB ID and MFHD ID together as the key.
+I compared the family name assigned to each file with the beginning of each display call number, ignoring case. I treated the family name `Hartford_Seminary` as two words and used the full Osborn family. I kept each BIB ID and MFHD ID together as the key.
 
 | Step | Calculation | Result |
 | --- | --- | ---: |
@@ -28,7 +28,7 @@ I grouped the 22,481 direct matches by BIB ID. The 284 IDs with multiple matches
 
 Looking up the same 284 IDs among all distinct pairs adds 241 holdings. The resulting 843 pairs match the expanded review file exactly. They are a subset of the 25,198 pairs. If the question is instead “Which BIB IDs have several holdings anywhere in the expanded data?”, the answer is 1,805 IDs accounting for 4,840 pairs.
 
-The reconstruction establishes a repeatable way to recover the counts and memberships. The exact 2025 script revision is unknown.
+The reconstruction establishes a repeatable way to recover the counts and memberships. The exact version of the original script is unknown.
 
 ## Reading the family summary
 

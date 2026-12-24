@@ -38,6 +38,6 @@ Run `python3 src/classify_008_dates.py` from the case directory. The program pri
 - For `r`, the original date is in date 2 and the reprint date in date 1. The historical results distinguish a blank original date from four unknown digits. A blank goes to review. With `uuuu` and a reprint after 1599, the possible interval crosses the cutoff. A known late original also triggers exclusion before any check for reversed years.
 - For `c`, a late start rules the record out. Otherwise the open end needs review. Unsupported codes, missing essential years and unresolved values go to review.
 
-I compared this reconstruction with the June 2025 workbook in December 2026. All 8,843 decisions and reason categories matched. This is a selection rule for the observed data. A match does not establish that the dates are internally consistent or that the reconstruction handles every MARC 008 encoding.
+I checked the reconstruction against the original workbook. All 8,843 decisions and reason categories matched. This is a selection rule for the observed data. A match does not establish that the dates are internally consistent or that the reconstruction handles every MARC 008 encoding.
 
 [Return to the case](../README.md)

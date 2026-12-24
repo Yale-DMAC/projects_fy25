@@ -1,8 +1,8 @@
 # Medieval Collections Metadata
 
-**Will Nyarko · Special Collections Metadata Services · Beinecke Rare Book and Manuscript Library**
+**Will Nyarko · Special Collections Metadata Services · INC2989576**
 
-Requested February 26, 2025 · Last delivery June 26, 2025 · Case study revised December 17, 2026 · INC2989576
+Beinecke Rare Book and Manuscript Library · Last updated 12/23/2026
 
 How can a curator find medieval material when the catalog’s dates, formats and call numbers each tell only part of the story?
 
@@ -15,7 +15,7 @@ The curators needed an overview of early books and manuscripts as they learned t
 1. **Discover the call numbers.** I searched the holdings display field for 25 starts. For example, `Arabic` could find both a main manuscript sequence and its supplements. I combined the two requested Osborn starts into a broader Osborn family, then ran a separate date analysis for that family.
 2. **Trace the holdings.** I joined each confirmed call number to its holdings identifier (MFHD ID) and bibliographic identifier (BIB ID). I then retained the other holdings associated with those BIB IDs so curators could see how materials were described and located.
 3. **Retrieve the MARC fields.** I moved extraction from an interactive SQL grid to Python, retrieved repeatable fields from Oracle and used VoySearch to recover fields that encountered encoding or buffer errors. I normalized the two representations before formatting them for readers.
-4. **Deliver both views.** The curators received MARC-oriented and readable files, summaries and review sets. A revised delivery superseded the earlier attachments. The ticket closed. June 26 dates the Osborn analysis, and the exact closure date is unknown.
+4. **Deliver both views.** The curators received MARC-oriented and readable files, summaries and review sets. The final delivery superseded the earlier attachments, and the ticket closed.
 
 ## Why the totals differ
 
@@ -35,7 +35,7 @@ For the broader Osborn selection, the curators accepted a fallback of manuscript
 
 ## Try the analysis
 
-The two Python programs are December 2026 reconstructions. They demonstrate the counting and selection methods on invented examples. The aggregate CSVs summarize the historical delivery. The original catalog extracts, workbook, database access and 2025 production code are outside this package.
+The two Python programs reconstruct the counting and selection methods using fictional examples. The aggregate CSVs summarize the historical delivery. The original catalog extracts, workbook, database access and production code are outside this package.
 
 From this directory, run these commands with Python 3.10 or later. Only the standard library is required.
 
