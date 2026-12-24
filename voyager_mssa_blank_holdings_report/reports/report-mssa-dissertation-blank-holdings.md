@@ -1,10 +1,10 @@
 # Voyager holdings at `lsfmssr` with blank display call numbers
 
-Will Nyarko · [RITM0394736](../README.md) · Recalculated December 17, 2026 from the [April 24, 2025 export](../data/spreadsheets/2025-04-24-mssa-diss-blank-mfhd.csv)
+Will Nyarko · [RITM0394736](../README.md) · [Source export](../data/spreadsheets/2025-04-24-mssa-diss-blank-mfhd.csv)
 
 ## Primary result
 
-The 2025-04-24 export contains **11,566 Voyager holdings at `lsfmssr` with blank display call numbers**.
+The export contains **11,566 Voyager holdings at `lsfmssr` with blank display call numbers**.
 
 | Measure | Verified value |
 |---|---:|
@@ -85,4 +85,4 @@ These distributions help describe the population but do not affect the blank-cal
 
 ## Limits of the result
 
-These figures describe the April 2025 extract. The query used location and display call number, with no filter for material type. The export cannot establish why a field was blank or whether anyone later corrected it.
+These figures describe the linked extract. The query used location and display call number, with no filter for material type. The export cannot establish why a field was blank or whether anyone later corrected it.

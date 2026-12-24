@@ -1,6 +1,6 @@
 # How I counted blank call numbers in Voyager
 
-Will Nyarko · April 23–25, 2025 · Revisited December 17, 2026 · [RITM0394736](../README.md)
+Will Nyarko · [RITM0394736](../README.md)
 
 The request took one sentence. How many holdings at `lsfmssr` had no call number? Before I could answer, I had to decide what a blank looked like in Voyager and which record to count.
 
@@ -36,7 +36,7 @@ WHERE location_id = 248
   AND (display_call_no IS NULL OR TRIM(display_call_no) = '');
 ```
 
-That returned **11,566**. This is the historical predicate. I later documented [how to check for space-only values in Oracle](../README.md#reusing-the-oracle-query).
+That returned **11,566**. The original query checked for nulls. See [how to check for space-only values in Oracle](../README.md#reusing-the-oracle-query).
 
 I then [joined the bibliographic tables](../scripts/sql-processing/get_blank_call_num_mssa_holdings.sql) so the requester could use the list. I wanted to know whether the joins had changed what I was counting. The export had 11,566 rows and 11,566 distinct MFHD IDs. All the display call numbers were empty. I opened roughly 20 examples in Voyager and saw the same 852 pattern as in the request.
 
@@ -44,7 +44,7 @@ Only 11,363 BIB IDs appeared. The difference made sense once I looked at the rep
 
 ## What I learned from rerunning the analysis
 
-I delivered the count, the CSV and a supplementary report. On revisiting the export, I found that the summary overstated the number of empty end dates, publishers and publication places. The [recalculated report](report-mssa-dissertation-blank-holdings.md) records the corrections alongside the unchanged holdings count.
+I delivered the count, the CSV and a supplementary report. The original summary overstated the number of empty end dates, publishers and publication places. The [recalculated report](report-mssa-dissertation-blank-holdings.md) records the corrections alongside the unchanged holdings count.
 
 I also found a problem that was easy to miss in the script log. The script counted repeated titles and authors after trimming spaces, then searched for those trimmed values in the original, padded columns. It could announce 213 repeated author names and still write no author groups to the output. I now check the groups and the MFHD IDs in the file itself. The revised scripts use the same cleaned values for both operations.
 

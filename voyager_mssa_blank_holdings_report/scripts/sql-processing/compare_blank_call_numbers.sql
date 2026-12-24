@@ -1,4 +1,4 @@
--- Will Nyarko, 2026-12-17. Proposed Oracle check for a future investigation.
+-- Will Nyarko. Proposed Oracle check for a future investigation.
 -- Run against a Voyager reporting database. The historical export query is
 -- preserved in get_blank_call_num_mssa_holdings.sql.
 -- For each location, null_count + spaces_only_count = inclusive_count.

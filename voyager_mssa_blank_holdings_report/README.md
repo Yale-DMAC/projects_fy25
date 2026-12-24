@@ -1,10 +1,10 @@
 # Voyager MSSA Blank Holdings Report
 
-**Will Nyarko · Special Collections Metadata Services · Beinecke Rare Book and Manuscript Library**
+**Will Nyarko · Special Collections Metadata Services · RITM0394736**
 
-Requested February 21, 2025 · Work completed April 25, 2025 · Analysis revised December 17, 2026 · RITM0394736
+Beinecke Rare Book and Manuscript Library · Last updated 12/23/2026
 
-**11,566 Voyager holdings at `lsfmssr` had blank display call numbers in the April 24, 2025 export.** They belonged to 11,363 distinct bibliographic records. Counting bibliographic records would have understated the number of holdings affected by 203.
+**11,566 Voyager holdings at `lsfmssr` had blank display call numbers in the source export.** They belonged to 11,363 distinct bibliographic records. Counting bibliographic records would have understated the number of holdings affected by 203.
 
 ## The retrieval question
 
@@ -54,6 +54,6 @@ Each script prints JSON. Add `--output PATH` to save a copy. The summary script 
 
 ## Reusing the Oracle query
 
-The extraction SQL preserves the 2025 query. In Oracle, `TRIM(display_call_no) = ''` cannot identify values made entirely of spaces because the empty string is treated as null. To include those values in a new count, use `TRIM(display_call_no) IS NULL`. See Oracle’s documentation on [null comparisons](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/Nulls.html) and [TRIM](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/TRIM.html).
+The extraction SQL preserves the original query. In Oracle, `TRIM(display_call_no) = ''` cannot identify values made entirely of spaces because the empty string is treated as null. To include those values in a new count, use `TRIM(display_call_no) IS NULL`. See Oracle’s documentation on [null comparisons](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/Nulls.html) and [TRIM](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/TRIM.html).
 
 The [comparison query](scripts/sql-processing/compare_blank_call_numbers.sql) counts nulls and space-only values separately before any bibliographic joins. It has not been run against the historical database. The export alone cannot tell us whether including space-only values would have changed the count.
