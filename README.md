@@ -22,6 +22,7 @@ These are projects and tasks worked on by the SCMS unit during the Fiscal Year J
 | [Lux Parent Query](/lux_parent_query) | Kylene Hutchinson | ArchivesSpace, Lux | Pulls a report of records that have both a child and a sibling without a child |
 | [MUL Languages](/mul_languages) | Kylene Hutchinson | ArchivesSpace | Adds language subrecords to MUL language records with languages from the language notes field |
 | [Machine-Actionable Restriction Notes](/machineactionable_restriction_notes) | Kylene Hutchinson | ArchivesSpace | Transforms free-text in access restriction notes into structured data dates. |
+| [Medieval Collections Metadata](medieval_collections_metadata/) | Will Nyarko | Voyager | Provides call-number-led medieval manuscript metadata with holdings context and conservative Osborn date triage. |
 | [Orphan Subject and Agent Records](/orphan_agents_and_subjects) | Kylene Hutchinson | ArchivesSpace | Deletes Agents and Subjects that are not linked to any records. |
 | [Papyrus Report](/papyrus_report) | Kylene Hutchinson | ArchivesSpace | Returns a report for researchers on the Papyrus Collection. |
 | [Preservica Compound Objects](/preservica_compound_objects) | Alicia Detelich | Preservica | |

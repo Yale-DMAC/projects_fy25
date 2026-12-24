@@ -1,0 +1,10 @@
+family,bib_id,mfhd_id,call_number
+Atlas,B01,H01,Atlas 10
+Atlas,B01,H02,Beacon 24
+Atlas,B01,H03,Reserve 9
+Atlas,B02,H04,Atlas 18
+Atlas,B02,H05,Reserve 21
+Beacon,B01,H01,Atlas 10
+Beacon,B01,H02,Beacon 24
+Beacon,B01,H03,Reserve 9
+Beacon,B03,H06,BEACON 44

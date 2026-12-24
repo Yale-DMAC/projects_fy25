@@ -1,0 +1,22 @@
+date_type,date1,date2,expected_decision,expected_rule
+s,1599,,Include,within
+s,15uu,,Include,within
+s,1600,,Exclude,after
+e,1542,0601,Include,within
+i,1480,1599,Include,within
+i,1580,1620,Exclude,crosses
+k,16uu,1790,Exclude,after
+m,1490,1520,Include,within
+q,1500,1530,Manual Review,questionable
+q,1580,1610,Manual Review,questionable
+q,16uu,1740,Exclude,questionable_after
+r,1850,1480,Exclude,crosses
+r,1510,1470,Include,within
+s,1uuu,,Exclude,crosses
+s,uuuu,,Manual Review,unresolved
+i,1500,,Manual Review,unresolved
+i,1550,1400,Manual Review,unresolved
+s,15x0,,Manual Review,unresolved
+b,0100,,Manual Review,unresolved
+c,1920,9999,Exclude,after
+u,1750,9999,Manual Review,unresolved
