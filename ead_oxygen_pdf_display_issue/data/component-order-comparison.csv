@@ -1,0 +1,13 @@
+position,scrambled_source_date,scrambled_sequence,corrected_source_date,corrected_sequence
+1,2025-06-18,"Box 1, folders 6-7",2025-06-26,"Box 1, folders 1-2"
+2,2025-06-18,"Box 1, folder 8",2025-06-26,"Box 1, folder 3"
+3,2025-06-18,"Box 1, folder 9",2025-06-26,"Box 1, folder 4"
+4,2025-06-18,"Box 1, folders 10-12",2025-06-26,"Box 1, folder 5"
+5,2025-06-18,"Box 1, folder 13",2025-06-26,"Box 1, folders 6-7"
+6,2025-06-18,"Box 1, folder 14",2025-06-26,"Box 1, folder 8"
+7,2025-06-18,"Box 1, folders 15-16",2025-06-26,"Box 1, folder 9"
+8,2025-06-18,"Box 1, folders 1-2",2025-06-26,"Box 1, folders 10-12"
+9,2025-06-18,"Box 1, folder 3",2025-06-26,"Box 1, folder 13"
+10,2025-06-18,"Box 1, folder 4",2025-06-26,"Box 1, folder 14"
+11,2025-06-18,"Box 1, folder 5",2025-06-26,"Box 1, folders 15-16"
+12,2025-06-18,"Box 2",2025-06-26,"Box 2"
