@@ -1,0 +1,2 @@
+# Workbooks are binary fixtures.
+*.xlsx -diff

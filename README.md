@@ -14,6 +14,7 @@ These are projects and tasks worked on by the SCMS unit during the Fiscal Year J
 | [Container Summary Parentheses](/container_summary_parentheses) | Kylene Hutchinson | ArchivesSpace | Removes parentheses from the extent container summaries if the summary starts with a parenthesis. |
 | [Controlled Values Cleanup](/controlled_value_cleanup) | Kylene Hutchinson | ArchivesSpace | Updates and merges the Controlled Values in the Enumeration tables in ArchivesSpace |
 | [Curator Report](/curator_report) | Kylene Hutchinson | ArchivesSpace and Voyager | Returns a report of Special Collections Records with curator notes or certain database connections. |
+| [Date Validation Calendar Logic](date_validation_calendar_logic/) | Will Nyarko | ArchivesSpace, oXygen XML Editor | Finds invalid calendar dates in an Excel-to-EAD workflow before ArchivesSpace import. |
 | [Divinity Library Preferred Citation](/divinity_library_prefercite) | Kylene Hutchinson | ArchivesSpace | Updates 'Yale Divinity School Library' to 'Yale Divinity Library' in the Preferred Citation Field in ArchivesSpace |
 | [EAD/oXygen PDF Component Order](ead_oxygen_pdf_display_issue/) | Will Nyarko | ArchivesSpace, oXygen XML Editor, Apache FOP | Traces a finding-aid PDF ordering problem back to the component sequence in its EAD3 source. |
 | [ICCU 16th Century Report](/iccu_16thcentury_report) | Kylene Hutchinson | Voyager | Creates a csv report from Voyager using SQL |

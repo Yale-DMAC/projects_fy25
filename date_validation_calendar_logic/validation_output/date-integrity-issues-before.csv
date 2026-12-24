@@ -1,0 +1,5 @@
+Excel Row,year begin,month begin,day begin,year end,month end,day end,issues
+171,1968,11,11,1968,11,31,day end 31 is invalid for 1968-11.
+181,1969,2,1,1969,2,29,day end 29 is invalid for 1969-02.
+214,1972,2,13,7,9,,End date precedes begin date.
+513,1993,4,10,1993,4,31,day end 31 is invalid for 1993-04.
