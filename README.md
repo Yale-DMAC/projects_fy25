@@ -14,9 +14,9 @@ These are projects and tasks worked on by the SCMS unit during the Fiscal Year J
 | [Container Summary Parentheses](/container_summary_parentheses) | Kylene Hutchinson | ArchivesSpace | Removes parentheses from the extent container summaries if the summary starts with a parenthesis. |
 | [Controlled Values Cleanup](/controlled_value_cleanup) | Kylene Hutchinson | ArchivesSpace | Updates and merges the Controlled Values in the Enumeration tables in ArchivesSpace |
 | [Curator Report](/curator_report) | Kylene Hutchinson | ArchivesSpace and Voyager | Returns a report of Special Collections Records with curator notes or certain database connections. |
-| [Date Validation Calendar Logic](date_validation_calendar_logic/) | Will Nyarko | ArchivesSpace, oXygen XML Editor | Checks spreadsheet dates for calendar errors before EAD conversion. |
+| [Date Validation Calendar Logic](date_validation_calendar_logic/) | Will Nyarko | oXygen / ArchivesSpace | Checks spreadsheet dates for calendar errors before EAD conversion. |
 | [Divinity Library Preferred Citation](/divinity_library_prefercite) | Kylene Hutchinson | ArchivesSpace | Updates 'Yale Divinity School Library' to 'Yale Divinity Library' in the Preferred Citation Field in ArchivesSpace |
-| [EAD/oXygen PDF Component Order](ead_oxygen_pdf_display_issue/) | Will Nyarko | ArchivesSpace, oXygen XML Editor, Apache FOP | Investigates discrepancies in component ordering in PDF finding aids. |
+| [EAD/oXygen PDF Component Order](ead_oxygen_pdf_display_issue/) | Will Nyarko | oXygen / ArchivesSpace / Apache FOP | Investigates discrepancies in component ordering in PDF finding aids. |
 | [ICCU 16th Century Report](/iccu_16thcentury_report) | Kylene Hutchinson | Voyager | Creates a csv report from Voyager using SQL |
 | [LCNAF URIS](/lcnaf_uris) | Tyler Wade | ArchivesSpace | |
 | [Lux Parent Query](/lux_parent_query) | Kylene Hutchinson | ArchivesSpace, Lux | Pulls a report of records that have both a child and a sibling without a child |
