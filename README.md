@@ -14,15 +14,15 @@ These are projects and tasks worked on by the SCMS unit during the Fiscal Year J
 | [Container Summary Parentheses](/container_summary_parentheses) | Kylene Hutchinson | ArchivesSpace | Removes parentheses from the extent container summaries if the summary starts with a parenthesis. |
 | [Controlled Values Cleanup](/controlled_value_cleanup) | Kylene Hutchinson | ArchivesSpace | Updates and merges the Controlled Values in the Enumeration tables in ArchivesSpace |
 | [Curator Report](/curator_report) | Kylene Hutchinson | ArchivesSpace and Voyager | Returns a report of Special Collections Records with curator notes or certain database connections. |
-| [Date Validation Calendar Logic](date_validation_calendar_logic/) | Will Nyarko | ArchivesSpace, oXygen XML Editor | Finds invalid calendar dates in an Excel-to-EAD workflow before ArchivesSpace import. |
+| [Date Validation Calendar Logic](date_validation_calendar_logic/) | Will Nyarko | ArchivesSpace, oXygen XML Editor | Checks spreadsheet dates for calendar errors before EAD conversion. |
 | [Divinity Library Preferred Citation](/divinity_library_prefercite) | Kylene Hutchinson | ArchivesSpace | Updates 'Yale Divinity School Library' to 'Yale Divinity Library' in the Preferred Citation Field in ArchivesSpace |
-| [EAD/oXygen PDF Component Order](ead_oxygen_pdf_display_issue/) | Will Nyarko | ArchivesSpace, oXygen XML Editor, Apache FOP | Traces a finding-aid PDF ordering problem back to the component sequence in its EAD3 source. |
+| [EAD/oXygen PDF Component Order](ead_oxygen_pdf_display_issue/) | Will Nyarko | ArchivesSpace, oXygen XML Editor, Apache FOP | Investigates discrepancies in component ordering in PDF finding aids. |
 | [ICCU 16th Century Report](/iccu_16thcentury_report) | Kylene Hutchinson | Voyager | Creates a csv report from Voyager using SQL |
 | [LCNAF URIS](/lcnaf_uris) | Tyler Wade | ArchivesSpace | |
 | [Lux Parent Query](/lux_parent_query) | Kylene Hutchinson | ArchivesSpace, Lux | Pulls a report of records that have both a child and a sibling without a child |
-| [MUL Languages](/mul_languages) | Kylene Hutchinson | ArchivesSpace | Adds language subrecords to MUL language records with languages from the language notes field |
 | [Machine-Actionable Restriction Notes](/machineactionable_restriction_notes) | Kylene Hutchinson | ArchivesSpace | Transforms free-text in access restriction notes into structured data dates. |
-| [Medieval Collections Metadata](medieval_collections_metadata/) | Will Nyarko | Voyager | Provides call-number-led medieval manuscript metadata with holdings context and conservative Osborn date triage. |
+| [Medieval Collections Metadata](medieval_collections_metadata/) | Will Nyarko | Voyager | Compiles bibliographic and holdings metadata for medieval collections research. |
+| [MUL Languages](/mul_languages) | Kylene Hutchinson | ArchivesSpace | Adds language subrecords to MUL language records with languages from the language notes field |
 | [Orphan Subject and Agent Records](/orphan_agents_and_subjects) | Kylene Hutchinson | ArchivesSpace | Deletes Agents and Subjects that are not linked to any records. |
 | [Papyrus Report](/papyrus_report) | Kylene Hutchinson | ArchivesSpace | Returns a report for researchers on the Papyrus Collection. |
 | [Preservica Compound Objects](/preservica_compound_objects) | Alicia Detelich | Preservica | |
@@ -35,6 +35,6 @@ These are projects and tasks worked on by the SCMS unit during the Fiscal Year J
 | [Top container rooms report](/top_container_rooms_report) | Kylene Hutchinson | ArchivesSpace | Adds a custom report to the yale-archivesspace-reports plugin for reports on top containers by room and building location. |
 | [Trailing Zeros](/trailing_zeros) | Kylene Hutchinson | ArchivesSpace | Removes the unnecessary .0 at the end of extent numbers. |
 | [URL Checker](/url_checker) | Kylene Hutchinson | ArchivesSpace | Checks the notes for URLs then checks the URLs for broken links. |
-| [Voyager MSSA Blank Holdings Report](voyager_mssa_blank_holdings_report/) | Will Nyarko | Voyager | Counts 11,566 holdings at `lsfmssr` with blank display call numbers for an Aeon retrieval investigation. Includes Voyager SQL and Python checks. |
+| [Voyager MSSA Blank Holdings Report](voyager_mssa_blank_holdings_report/) | Will Nyarko | Voyager | Identifies MSSA holdings with missing display call numbers. |
 | [YCBA Repository Merge](/ycba_repo_merge) | Kylene Hutchinson | ArchivesSpace | Transfers the records and merges the two repositories belonging to the YCBA in ArchivesSpace |
 | [YCBA Title Update](/ycba_title_update) | Tyler Wade | ArchivesSpace | Removes emph html tags from titles in specific archival objects in ArchivesSpace |
